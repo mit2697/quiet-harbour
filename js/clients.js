@@ -45,11 +45,12 @@
 
   // ---------- One client ----------
   async function showDetail(id) {
-    const [person, sessions, limit] = await Promise.all([
+    const [person, sessions, limit, removal] = await Promise.all([
       db.from('clients').select('confirmed_18_at, agreed_terms_at, terms_version').eq('id', id).maybeSingle(),
       db.from('bookings').select('id, starts_at, ends_at, status, cancelled_by, attended_at, summaries(main_topic, discussed, next_step, updated_at)')
         .eq('client_id', id).order('starts_at', { ascending: false }),
-      db.from('settings').select('free_session_limit').single()
+      db.from('settings').select('free_session_limit').single(),
+      db.rpc('admin_deletion_dates')
     ]);
     if (location.hash.slice(1) !== id) return;
     if (person.error || sessions.error || limit.error || !person.data) {
@@ -70,6 +71,9 @@
     ];
     if (c.blocked_at) rows.push(['Blocked', date(c.blocked_at)]);
     if (c.deleted_at) rows.push(['Account deleted', date(c.deleted_at)]);
+    const gone = !removal.error && Array.isArray(removal.data)
+      && removal.data.find(function (r) { return r.client_id === id; });
+    if (gone) rows.push([c.deleted_at ? 'Everything is removed on' : 'Chats and summaries are removed on', date(gone.remove_at)]);
     $('data').replaceChildren.apply($('data'), rows.map(function (r) {
       const d = make('div');
       d.append(make('dt', '', r[0]), make('dd', '', r[1]));

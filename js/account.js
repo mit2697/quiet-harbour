@@ -81,6 +81,13 @@
     slots = free.data;
     drawSessions(mine.data);
     drawPicker();
+    const gone = await db.rpc('my_deletion_date');
+    const date = !gone.error && typeof gone.data === 'string' ? gone.data : null;
+    $('removal').hidden = !date;
+    if (date) {
+      $('removal').textContent = 'Your chat will be removed on ' + when.day(date)
+        + ' unless you book another session before then.';
+    }
   }
 
   function sessionRow(b) {
