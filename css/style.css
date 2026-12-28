@@ -58,7 +58,7 @@ a { color: var(--pine); text-underline-offset: .2em; }
 .sky h1 { max-width: 13ch; }
 .sky p { margin: 1.5rem 0 2rem; max-width: 40ch; font-size: 1.25rem; }
 .scene { display: block; width: 100%; height: clamp(13rem, 32vw, 27rem); margin-top: clamp(-9rem, -8vw, -1rem); }
-.water { background: var(--sage); padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem); }
+.water { position: relative; margin-top: -1px; background: var(--sage); padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem); }
 .steps { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3.5rem; }
 .steps h3 { margin-bottom: .5rem; }
 .shore { background: var(--blush); padding: clamp(4rem, 8vw, 7rem) 0; }
