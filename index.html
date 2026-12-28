@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main>
+  <section class="sky">
+    <div class="wrap">
+      <h1>Talk about your relationship, quietly</h1>
+      <p>Private text sessions with one advisor, a woman who listens and helps you think it through.</p>
+      <a class="button" href="signup.html">Create an account</a>
+    </div>
+    <svg class="scene" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="1010" cy="205" r="118" fill="#f5e8dc"/>
+      <path d="M560 330C700 262 800 288 900 262s170-62 290-28 170 30 250 18v110H560z" fill="#ddd2c2"/>
+      <path d="M860 340c110-46 190-34 270-52s190-46 310-20v90H860z" fill="#8fa095"/>
+      <path d="M0 330h1440v100H0z" fill="#b3beb5"/>
+      <g fill="none" stroke="#fdfdf6" stroke-width="2.5" stroke-linecap="round">
+        <path d="M880 352h250M930 372h150M900 394h70M1010 394h110M60 366h120M330 392h180M600 358h90M1240 380h120"/>
+      </g>
+      <g>
+        <path d="M742 330V196" stroke="#1d2320" stroke-width="3"/>
+        <path d="M750 202c18 44 40 80 72 110h-72z" fill="#8fa095"/>
+        <path d="M734 224c-10 34-26 62-48 88h48z" fill="#ddd2c2"/>
+        <path d="M676 322h146c-8 22-24 34-44 34h-62c-20 0-34-12-40-34z" fill="#34473f"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="water" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Choose a nickname</h3><p>You sign up with a nickname, an email and a password. No real name and no photo.</p></li>
+        <li><h3>Book 30 minutes</h3><p>Pick a time that suits you. You have 20 free sessions and can cancel any time before the start.</p></li>
+        <li><h3>Write to your advisor</h3><p>At your time, open the chat and write. The same person answers you every time.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="shore">
+    <div class="wrap">
+      <h2>Good to know before you start</h2>
+      <dl class="facts">
+        <dt>Who can read your chat</dt>
+        <dd>You and your advisor. She also keeps a short summary after each session.</dd>
+        <dt>What happens to it later</dt>
+        <dd>If you delete your account, your chats and summaries are removed 7 days later. If you stop booking, they are removed about 3 weeks after your last session.</dd>
+        <dt>If someone walks in</dt>
+        <dd>Press Quick exit at the top, or the Esc key twice. The page closes, you are logged out and a weather search opens. It cannot erase your browser history.</dd>
+        <dt>What this is not</dt>
+        <dd>This is advice and support. It is not therapy, medical care or emergency help, and it is for adults aged 18 and over.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
