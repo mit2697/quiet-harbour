@@ -6,7 +6,7 @@ A small website for private text sessions, built in stages.
 | --- | --- |
 | `js/config.js` | Site name, contact email and helplines. Change simple things here. |
 | `css/style.css` | Colours and design. The colours are at the top. |
-| `*.html` | One file per page. |
+| `*.html` | One file per page. `admin.html`, `chats.html` and `clients.html` are for the advisor. |
 | `supabase/` | The database setup, in number order. |
 | `js/thread.js` | The message list and writing box, shared by `chat.html` (client) and `chats.html` (advisor). |
 | `vendor/` | Supabase's own code, version 2.121.0. Do not edit. |

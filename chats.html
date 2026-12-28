@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Quiet Harbour</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -29,6 +29,7 @@
   <nav class="tabs" aria-label="Advisor pages">
     <a href="admin.html">Schedule</a>
     <a href="chats.html" aria-current="page">Chats</a>
+    <a href="clients.html">Clients</a>
   </nav>
   <p id="loading">Loading chats</p>
   <p id="page-notice" class="notice" role="status" hidden></p>
@@ -41,6 +42,7 @@
       <button class="textlink back" type="button" id="back">All clients</button>
       <h2 id="who"></h2>
       <p class="hint" id="who-info"></p>
+      <p class="hint"><a id="who-link" href="clients.html">Details and summaries</a></p>
     <button class="textlink" type="button" id="older" hidden>Show earlier messages</button>
     <div class="thread" id="thread" role="log" aria-label="Messages" tabindex="0"></div>
     <p id="notice" class="notice" role="status" hidden></p>
@@ -67,9 +69,9 @@
   </div>
 </footer>
 <script src="vendor/supabase.js"></script>
-<script src="js/config.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
-<script src="js/thread.js?v=5"></script>
-<script src="js/chats.js?v=5"></script>
+<script src="js/config.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
+<script src="js/thread.js?v=6"></script>
+<script src="js/chats.js?v=6"></script>
 </body>
 </html>

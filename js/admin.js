@@ -32,7 +32,7 @@
     const today = dayStart(when.key(new Date())).toISOString();
     const [a, b] = await Promise.all([
       db.from('slots').select('id, starts_at').gte('starts_at', today).order('starts_at'),
-      db.from('bookings').select('id, slot_id, starts_at, ends_at, clients(nickname)')
+      db.from('bookings').select('id, client_id, slot_id, starts_at, ends_at, clients(nickname)')
         .eq('status', 'confirmed').gte('starts_at', today).order('starts_at')
     ]);
     if (a.error || b.error) {
@@ -44,13 +44,42 @@
     drawBookings();
     drawDay();
     drawDays();
+    drawTodo();
     db.rpc('admin_clients').then(function (r) {
-      if (r.error) return;
+      if (r.error || !r.data) return;
       const n = r.data.reduce(function (sum, c) { return sum + c.unread_messages; }, 0);
       $('unread').textContent = n + ' new';
       $('unread').hidden = !n;
     });
     return true;
+  }
+
+  function clientLink(b) {
+    const strong = make('strong');
+    const a = make('a', '', b.clients.nickname);
+    a.href = 'clients.html#' + b.client_id;
+    strong.append(a);
+    return strong;
+  }
+
+  // Attended sessions that have ended and have no summary yet.
+  async function drawTodo() {
+    const { data, error } = await db.from('bookings')
+      .select('id, client_id, starts_at, ends_at, clients!inner(nickname, deleted_at), summaries(booking_id)')
+      .eq('status', 'confirmed').not('attended_at', 'is', null)
+      .lte('ends_at', new Date().toISOString()).order('starts_at', { ascending: false }).limit(200);
+    if (error || !data) return;
+    const open = data.filter(function (b) { return !b.clients.deleted_at && (!b.summaries || b.summaries.length === 0); });
+    $('todo').replaceChildren.apply($('todo'), open.map(function (b) {
+      const li = make('li');
+      const text = make('div');
+      text.append(clientLink(b), make('span', '', when.day(b.starts_at) + ', ' + when.range(b.starts_at, b.ends_at)));
+      const go = make('a', 'button plain', 'Write summary');
+      go.href = 'clients.html#' + b.client_id;
+      li.append(text, go);
+      return li;
+    }));
+    $('todo-area').hidden = !open.length;
   }
 
   function drawBookings() {
@@ -59,7 +88,7 @@
     $('bookings').replaceChildren.apply($('bookings'), next.map(function (b) {
       const li = make('li');
       const text = make('div');
-      text.append(make('strong', '', b.clients.nickname),
+      text.append(clientLink(b),
         make('span', '', when.day(b.starts_at) + ', ' + when.range(b.starts_at, b.ends_at)));
       li.append(text);
       if (new Date(b.starts_at) > now) {

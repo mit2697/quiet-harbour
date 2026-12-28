@@ -149,7 +149,7 @@ summary { cursor: pointer; color: var(--pine); }
 .block small { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Chat */
-.tabs { display: flex; gap: 1.8rem; margin-top: 1.5rem; border-bottom: 1px solid var(--sand); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-top: 1.5rem; border-bottom: 1px solid var(--sand); }
 .tabs a { padding: .6rem 0; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
 .tabs a[aria-current] { border-color: var(--pine); font-weight: 500; }
 .count { background: var(--pine); color: var(--sky); font-size: .95rem; font-weight: 400; padding: .1rem .55rem; margin-left: .5rem; white-space: nowrap; }
@@ -182,6 +182,24 @@ summary { cursor: pointer; color: var(--pine); }
 .talk h2 { font-size: 1.9rem; }
 .talk .hint { margin-bottom: .8rem; }
 .back { display: none; }
+
+/* Clients */
+.search { max-width: 24rem; }
+#clients li > div { min-width: 0; overflow-wrap: anywhere; }
+.data { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem 2rem; margin: 1.5rem 0 0; padding: 1.5rem; background: var(--blush); }
+.data dt { font-size: 1rem; color: #3b4640; }
+.data dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.cards { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.cards > li { border-top: 1px solid var(--sand); padding: 1.3rem 0 1.6rem; }
+.card-top { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: space-between; align-items: center; }
+.card-top strong { font-weight: 500; }
+.summary { margin: 1rem 0 0; max-width: 62ch; }
+.summary dt { font-weight: 500; }
+.summary dd { margin: 0 0 .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cards form { margin-top: 1.2rem; max-width: 42rem; }
+.cards form .button { width: auto; margin: 0; }
+.cards li > .button { margin-top: .9rem; }
+.field textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #77837b; border-radius: 0; padding: .75rem .9rem; resize: vertical; }
 
 dialog { border: 0; padding: 2rem; width: min(100% - 2.5rem, 30rem); background: var(--sky); color: var(--ink); }
 dialog::backdrop { background: rgba(29, 35, 32, .55); }

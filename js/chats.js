@@ -48,6 +48,7 @@
     const c = people.find(function (p) { return p.id === current; });
     if (c) {
       $('who').textContent = c.nickname;
+      $('who-link').href = 'clients.html#' + c.id;
       $('who-info').textContent = (c.email ? c.email + '. ' : '') + describe(c) + '.';
       thread.allowWriting(!c.deleted_at, c.deleted_at ? 'This account was deleted' : 'Write a message');
     }
@@ -97,6 +98,8 @@
     $('loading').hidden = true;
     if (!ok) return;
     $('desk').hidden = false;
+    const wanted = location.hash.slice(1);  // opened from the client's page
+    if (people.some(function (c) { return c.id === wanted; })) openChat(wanted);
     thread.listen(null, loadSoon);
     setInterval(function () { if (!document.hidden) load(); }, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });

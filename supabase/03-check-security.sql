@@ -1,5 +1,5 @@
 -- =====================================================================
--- SECURITY CHECK
+-- SECURITY CHECK (run it after all the other numbered files)
 -- Paste into the SQL Editor and click Run. Every row should say PASS.
 -- It creates pretend clients, tries to break the rules, then undoes
 -- everything. Your real data is not changed. You can run it any time.
@@ -31,7 +31,7 @@ begin
       (adv, adv || '@example.com', '{}'),
       (nob, nob || '@example.com', meta - 'confirmed_18');
     insert into public.admins values (adv);
-    update public.settings set free_session_limit = 20, chat_only_during_session = true;
+    update public.settings set free_session_limit = 20, chat_only_during_session = true, min_notice_minutes = 30;
 
     r := r || 'Sign-up with 18+ and consent creates a client'::text;
     ok := ok || exists (select 1 from public.clients where id = a);
@@ -160,7 +160,8 @@ begin
     r := r || 'Advisor can see clients, bookings and chats'::text;
     ok := ok || (exists (select 1 from public.admin_clients() x where x.id = a and x.sessions_used = 19)
                  and exists (select 1 from public.messages where client_id = b and sender = 'client'));
-    insert into public.summaries (booking_id, client_id, body) values (bk_b, b, 'notes');
+    insert into public.summaries (booking_id, client_id, main_topic, discussed, next_step)
+      values (bk_b, b, 'topic', 'notes', 'next');
     r := r || 'Advisor can write a summary'::text;
     ok := ok || exists (select 1 from public.summaries where booking_id = bk_b);
     begin
