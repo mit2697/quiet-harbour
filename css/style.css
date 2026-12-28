@@ -108,11 +108,10 @@ form > .button { width: 100%; }
 .balance strong { font: 400 clamp(5rem, 12vw, 8rem)/.8 Bellefair, serif; }
 .balance h2 { font-size: 1.9rem; }
 .balance p { margin-top: .4rem; }
-meter { width: 100%; max-width: 26rem; height: .7rem; margin-top: 1rem; display: block; appearance: none; background: var(--sky); border: 0; overflow: hidden; }
-meter::-webkit-meter-inner-element { display: block; height: .7rem; }
-meter::-webkit-meter-bar { height: .7rem; background: var(--sky); border: 0; border-radius: 0; }
-meter::-webkit-meter-optimum-value { background: var(--pine); }
-meter::-moz-meter-bar { background: var(--pine); }
+progress { display: block; width: 100%; max-width: 26rem; height: .7rem; margin-top: 1rem; appearance: none; border: 0; background: var(--sky); }
+progress::-webkit-progress-bar { background: var(--sky); }
+progress::-webkit-progress-value { background: var(--pine); }
+progress::-moz-progress-bar { background: var(--pine); }
 .part { margin-top: 3.5rem; }
 .part h2 { font-size: 1.9rem; margin-bottom: .7rem; }
 .part .button { margin-top: 1.2rem; }
