@@ -9,6 +9,7 @@ A small website for private text sessions, built in stages.
 | `*.html` | One file per page. `admin.html`, `chats.html` and `clients.html` are for the advisor. |
 | `supabase/` | The database setup, in number order. |
 | `js/thread.js` | The message list and writing box, shared by `chat.html` (client) and `chats.html` (advisor). |
+| `email/Code.gs` | The email sender. It runs in Google Apps Script, not on this website. |
 | `vendor/` | Supabase's own code, version 2.121.0. Do not edit. |
 
 Never put a key starting with `sb_secret_`, a `service_role` key, a password or
