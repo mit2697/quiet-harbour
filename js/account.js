@@ -176,7 +176,7 @@
     chosenSlot = null;
     await refresh();
     if (error) say(notice, explain(error), 'error');
-    else say(notice, 'Session booked for ' + when.day(slot.starts_at) + ' at ' + when.time(slot.starts_at) + '.', 'good');
+    else say(notice, 'Session booked for ' + when.day(slot.starts_at) + ' at ' + when.time(slot.starts_at) + '. A confirmation email will arrive in a few minutes.', 'good');
     notice.scrollIntoView({ block: 'center' });
   });
 
