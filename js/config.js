@@ -8,7 +8,7 @@ window.SITE = {
   name: 'Quiet Harbour',
 
   // Shown in the privacy policy and terms. Add your separate Gmail here.
-  contactEmail: '',
+  contactEmail: 'quietharbour.client@gmail.com',
 
   // Where the "Quick exit" button goes.
   exitUrl: 'https://www.google.com/search?q=weather',
