@@ -134,7 +134,10 @@
       if (id === clientId) { input.value = ''; fit(); add([data]); input.focus(); }
     });
 
-    function fit() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 176) + 'px'; }
+    function fit() {
+      input.style.height = '';
+      if (input.value) input.style.height = Math.min(input.scrollHeight + 2, 176) + 'px';
+    }
     input.addEventListener('input', fit);
     // On a computer, Enter sends and Shift+Enter starts a new line.
     input.addEventListener('keydown', function (e) {

@@ -166,7 +166,7 @@ summary { cursor: pointer; color: var(--pine); }
 .bubble.mine { background: var(--sage); align-self: flex-end; }
 .bubble time { display: block; font-size: .9rem; color: #3b4640; margin-top: .15rem; }
 .composer { display: flex; gap: .7rem; margin-top: .8rem; align-items: stretch; }
-.composer textarea { flex: 1; min-width: 0; font: inherit; color: inherit; background: #fff; border: 1px solid #77837b; border-radius: 0; padding: .65rem .8rem; resize: none; max-height: 11rem; }
+.composer textarea { flex: 1; min-width: 0; font: inherit; color: inherit; background: #fff; border: 1px solid #77837b; border-radius: 0; padding: .65rem .8rem; resize: none; min-height: 3.6rem; max-height: 11rem; }
 .composer textarea:disabled { background: transparent; border-color: var(--sand); }
 .composer .button { width: auto; padding-inline: 1.4rem; }
 .chat .hint { margin-top: .9rem; }
