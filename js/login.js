@@ -4,6 +4,9 @@
   const loginForm = document.getElementById('login-form');
   const forgotForm = document.getElementById('forgot-form');
   const notice = document.getElementById('notice');
+  // Only our own chat page is allowed here, never an address from a link.
+  const next = new URLSearchParams(location.search).get('next') === 'chat' ? 'chat.html' : 'account.html';
+  db.auth.getSession().then(function (r) { if (r.data.session) window.location.replace(next); });
 
   if (new URLSearchParams(location.search).has('deleted')) {
     say(notice, 'Your account is deleted. Your chats will be removed in 7 days.', 'good');
@@ -19,7 +22,7 @@
       password: loginForm.password.value
     });
     if (error) { busy(button, false); say(notice, explain(error), 'error'); return; }
-    window.location.replace('account.html');
+    window.location.replace(next);
   });
 
   function swap(toForgot) {

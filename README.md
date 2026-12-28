@@ -8,6 +8,7 @@ A small website for private text sessions, built in stages.
 | `css/style.css` | Colours and design. The colours are at the top. |
 | `*.html` | One file per page. |
 | `supabase/` | The database setup, in number order. |
+| `js/thread.js` | The message list and writing box, shared by `chat.html` (client) and `chats.html` (advisor). |
 | `vendor/` | Supabase's own code, version 2.121.0. Do not edit. |
 
 Never put a key starting with `sb_secret_`, a `service_role` key, a password or

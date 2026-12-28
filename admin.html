@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Quiet Harbour</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -26,6 +26,10 @@
     <h1>Your schedule</h1>
     <button class="button plain" type="button" id="logout">Log out</button>
   </div>
+  <nav class="tabs" aria-label="Advisor pages">
+    <a href="admin.html" aria-current="page">Schedule</a>
+    <a href="chats.html">Chats<span id="unread" class="count" hidden></span></a>
+  </nav>
   <p id="notice" class="notice" role="status" hidden></p>
   <p id="loading">Loading your schedule</p>
 
@@ -80,8 +84,8 @@
   </div>
 </footer>
 <script src="vendor/supabase.js"></script>
-<script src="js/config.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/admin.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
 </body>
 </html>

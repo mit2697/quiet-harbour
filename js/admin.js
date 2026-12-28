@@ -44,6 +44,12 @@
     drawBookings();
     drawDay();
     drawDays();
+    db.rpc('admin_clients').then(function (r) {
+      if (r.error) return;
+      const n = r.data.reduce(function (sum, c) { return sum + c.unread_messages; }, 0);
+      $('unread').textContent = n + ' new';
+      $('unread').hidden = !n;
+    });
     return true;
   }
 
