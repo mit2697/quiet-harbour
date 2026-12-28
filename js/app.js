@@ -71,6 +71,7 @@
   function explain(error) {
     const code = (error && error.code) || '';
     const text = (error && error.message) || '';
+    if (code === 'P0001') return text;  // messages written in our own database
     if (code === 'invalid_credentials') return 'The email or password is not right. Check both and try again.';
     if (code === 'email_not_confirmed') return 'Confirm your email first. Open the link we sent you, then log in.';
     if (code === 'user_already_exists') return 'This email already has an account. Log in instead.';
@@ -84,6 +85,32 @@
     if (/database error/i.test(text)) return 'An account could not be created with these details.';
     if (/fetch|network/i.test(text)) return 'No connection to the site. Check your internet and try again.';
     return 'That did not work. Try again in a moment.';
+  }
+
+  // ---------- Dates, always in the time zone of this device ----------
+  const lang = 'en-IN';
+  const when = {
+    zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+    key: function (d) {  // 2026-12-31, for grouping by day
+      d = new Date(d);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    },
+    day: function (d) { return new Date(d).toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }); },
+    shortDay: function (d) { return new Date(d).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short' }); },
+    time: function (d) { return new Date(d).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit', hour12: true }); },
+    range: function (a, b) { return when.time(a) + ' to ' + when.time(b); },
+    zoneName: function () {
+      const part = new Intl.DateTimeFormat(lang, { timeZoneName: 'long' }).formatToParts(new Date())
+        .find(function (p) { return p.type === 'timeZoneName'; });
+      return part ? part.value : when.zone;
+    }
+  };
+
+  function make(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
   }
 
   // "Show password" buttons
@@ -106,5 +133,5 @@
     });
   });
 
-  window.App = { db: db, site: site, pageUrl: pageUrl, say: say, busy: busy, explain: explain };
+  window.App = { db: db, site: site, pageUrl: pageUrl, say: say, busy: busy, explain: explain, when: when, make: make };
 })();

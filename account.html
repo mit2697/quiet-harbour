@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Quiet Harbour</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -29,11 +29,6 @@
   <p id="notice" class="notice" role="status" hidden></p>
   <p id="loading">Loading your account</p>
 
-  <div id="advisor" hidden>
-    <section class="part"><h2>You are logged in as the advisor</h2>
-    <p>Your dashboard for times, bookings and chats will open here once it is built.</p></section>
-  </div>
-
   <div id="incomplete" hidden>
     <section class="part"><h2>This account is not complete</h2>
     <p>It was created without the sign-up form, so it cannot book or chat. Log out and create an account with the form.</p></section>
@@ -51,7 +46,26 @@
       </section>
       <section class="part">
         <h2>Your sessions</h2>
-        <p>Booking is not open yet. You will be able to choose a time here.</p>
+        <ul class="sessions" id="upcoming"></ul>
+        <p id="no-upcoming" hidden>You have no session booked.</p>
+        <details id="past-area" hidden>
+          <summary>Past sessions</summary>
+          <ul class="sessions" id="past"></ul>
+        </details>
+      </section>
+      <section class="part" id="book-area">
+        <h2>Book a session</h2>
+        <p id="book-info"></p>
+        <div id="picker" hidden>
+          <h3 class="step">Choose a day</h3>
+          <div class="chips" id="days" role="group" aria-label="Days"></div>
+          <h3 class="step">Choose a time</h3>
+          <div class="chips" id="times" role="group" aria-label="Times"></div>
+          <div class="confirm" id="confirm" hidden>
+            <p id="chosen"></p>
+            <button class="button" type="button" id="book">Book session</button>
+          </div>
+        </div>
       </section>
     </div>
     <section class="part">
@@ -65,6 +79,15 @@
       <button class="button plain" type="button" id="delete-open">Delete account</button>
     </section>
   </div>
+
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Cancel this session?</h2>
+    <p id="cancel-text"></p>
+    <div class="choices">
+      <button class="button danger" type="button" id="cancel-confirm">Cancel session</button>
+      <button class="button plain" type="button" id="cancel-keep">Keep session</button>
+    </div>
+  </dialog>
 
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <h2 id="delete-title">Delete your account?</h2>
@@ -89,8 +112,8 @@
   </div>
 </footer>
 <script src="vendor/supabase.js"></script>
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/account.js"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/account.js?v=3"></script>
 </body>
 </html>
