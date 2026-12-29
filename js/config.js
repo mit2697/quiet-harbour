@@ -17,6 +17,21 @@ window.SITE = {
   // { name: 'Helpline name', number: '12345', note: 'Open 24 hours' },
   helplines: [],
 
+  // About you, on the home page. Hidden while "text" is empty.
+  // Write only what is true: clients rely on it.
+  advisor: {
+    title: 'Your advisor',
+    text: '',
+    // Short facts, for example: 'Speaks Hindi and English'
+    facts: []
+  },
+
+  // Reviews on the home page. Hidden while the list is empty.
+  // Add only real reviews, and only with the client's permission.
+  // Example of one line:
+  // { text: 'What she wrote', by: 'Her nickname, or Client' },
+  reviews: [],
+
   // Change this date when you change the privacy policy or terms.
   termsVersion: '2026-12-29',
 

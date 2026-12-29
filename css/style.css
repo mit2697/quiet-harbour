@@ -69,6 +69,25 @@ a { color: var(--pine); text-underline-offset: .2em; }
 .facts dd { margin: .35rem 0 1.9rem; max-width: 56ch; }
 .facts dd:last-child { margin-bottom: 0; }
 
+/* Home: topics, example chat, advisor, reviews */
+.talkto, .reviews { padding: clamp(4rem, 8vw, 7rem) 0; }
+.talkto .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
+.talkto h2 + p { margin-top: 1rem; max-width: 46ch; }
+.topics { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--sand); }
+.topics li { padding: .75rem 0; border-bottom: 1px solid var(--sand); }
+.sample { margin: 0; padding: 1.5rem; background: #fff; border: 1px solid var(--sand); display: flex; flex-direction: column; gap: .7rem; }
+.sample figcaption { font-size: 1rem; color: #4a544e; margin-bottom: .5rem; }
+.about { background: var(--sand); padding: clamp(4rem, 8vw, 6rem) 0; }
+.about .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 4rem; }
+.about p { white-space: pre-line; }
+.about .topics, .about .topics li { border-color: #b9ab97; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.5rem 3.5rem; margin: 2rem 0 1.5rem; }
+.quotes figure { margin: 0; }
+.quotes blockquote { margin: 0; font: 400 1.5rem/1.35 Bellefair, serif; }
+.quotes figcaption { margin-top: .8rem; color: #4a544e; }
+.closing { background: var(--sage); padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.closing p { margin: .9rem 0 1.8rem; }
+
 /* Forms and simple pages */
 .narrow { width: min(100% - 2.5rem, 34rem); margin: clamp(2rem, 5vw, 4rem) auto clamp(4rem, 8vw, 6rem); }
 .narrow h1, .text h1, .account h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
@@ -222,7 +241,7 @@ dialog h2 { font-size: 1.9rem; margin-bottom: .8rem; }
   main:has(.reading) :is(.account-top, .tabs) { display: none; }
   .desk.reading { margin-top: 0; }
   .composer .button { padding-inline: 1rem; }
-  .steps, .shore .wrap { grid-template-columns: 1fr; }
+  .steps, .shore .wrap, .talkto .wrap, .about .wrap { grid-template-columns: 1fr; }
   .top .wrap { gap: .8rem; min-height: 4rem; width: calc(100% - 2rem); }
   .top nav { gap: 1rem; }
   .top .only-wide { display: none; }
