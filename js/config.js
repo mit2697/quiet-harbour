@@ -18,7 +18,7 @@ window.SITE = {
   helplines: [],
 
   // Change this date when you change the privacy policy or terms.
-  termsVersion: '2026-12-28',
+  termsVersion: '2026-12-29',
 
   // Your Supabase project. These two values are meant to be public.
   supabaseUrl: 'https://gvstoqmdbnyfondwzbgy.supabase.co',
